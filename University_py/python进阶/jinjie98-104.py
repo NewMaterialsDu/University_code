@@ -78,9 +78,39 @@ for i in my_g2:
 # 102.上午总结
 
 # 103.property属性介绍
-# 就是把函数当属性用，两种使用方法，装饰器方式跟类属性方式
-# 装饰器用法:
+# 就是把函数当属性/变量用，两种使用方法，装饰器方式跟类属性方式
+# 装饰器用法:    @property  修饰获取值函数
+#               @获取值函数名.setter  修饰设置值函数
 print('-'*23)
+#创建一个学生类，年龄为私有属性
+class Student:
+    def __init__(self):
+        self.__age1=18
+
+        # @property
+        def get_age1(self):
+            return self.__age1
+
+        # @get_age1.setter
+        def set_age1(self,new_age):
+            # 这里可以对传入值进行判断，但是一般前端已经判断过了
+            self.__age=new_age
+        # 104.类属性用法：
+        # 类属性 = property（获取值方法，设置值方法）
+        age1=property(get_age1,set_age1)
+# 测试：
+if __name__ == '__main__':
+    s=Student()
+    # 这样之后函数能当属性用，有一定的安全性
+    s.age1 =  20
+    print(s.age1)
+
+
+
+
+
+
+
 
 
 
