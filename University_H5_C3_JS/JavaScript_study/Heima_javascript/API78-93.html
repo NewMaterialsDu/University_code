@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        .div1{
+            color: red;
+        }
+        .div2{
+            color: blue;
+        }
+    </style>
 </head>
 <body>
     <div class = 'box'></div>
@@ -14,6 +22,19 @@
         <li>ceshi3</li>
     </ul>
     <img src="./../../杂项/10图像.jpg">
+    <div class="div1">hello 第86</div>
+
+    <input type="text" value="张三">
+
+    <input type='checkbox'>
+    <!-- 属性和值相等的时候可以省略，所以checked = "checked"可以简写为checked，值为'disabled'是非零，即会被翻译为true -->
+    <button disabled>按钮</button>
+
+    <div data-id="1">1</div>
+    <div data-id="2">2</div>
+    <div data-id="3">3</div>
+    <div data-id="4">4</div>
+    <div data-id="5">5</div>
 </body>
 <script>
     //78.APIs阶段课程安排
@@ -65,7 +86,50 @@
     img.title = "我是你爸"
 
     //84.修改样式属性
+    img.style.width = "200px"
+    img.style.height = "200px"
     
+    //85.通过类名修改样式
+    img.className = "img1"
+    //就是给img添加了一个类名为img1的类，css里面有img1的样式，所以img就会有img1的样式
+
+    //86.通过classList修改样式(追加或者删除)
+    const div1 = document.querySelector(".div1")
+    div1.classList.add("div2")//追加类名为div2的样式
+    div1.classList.remove("div1")//删除类名为div1的样式
+    div1.classList.toggle("div1")//切换类，如果有div1就删除，没有div1就添加
+
+    //87.88.随机轮播图案例
+
+    //89.获取设置表单的值
+    const input1 = document.querySelector("input")
+    console.log(input1.value)
+    input1.value = "李四"
+
+    const input2 = document.querySelector("input[type='checkbox']")
+    console.log(input2.checked)
+    input2.checked = true
+
+    const button = document.querySelector("button")
+    console.log(button.disabled)
+    button.disabled = false
+
+    //90.自定义属性
+    //自定义属性的语法：对象.dataset.自定义属性名 = 属性值
+    //自定义属性的命名规则：自定义属性名必须以data-开头，后面跟着自定义的属性名，属性名可以是字母数字下划线，中间不能有空格
+    const div01 = document.querySelector("div[data-id]")
+    console.log(div01.dataset)//获取所有的自定义属性，返回一个集合
+    console.log(div01.dataset.id)
+
+    //91.定时器-间歇函数
+    //语法：setInterval(函数，时间间隔)
+    //作用：每隔一段时间就会执行一次函数，不会停止
+    //返回值：定时器的编号
+    let timer01 = setInterval(function(){
+        console.log("定时器")
+    },1000)
+    //关闭定时器：clearInterval(定时器编号)
+    clearInterval(timer01)
 
 
 </script>
